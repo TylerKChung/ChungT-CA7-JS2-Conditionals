@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="author" content="Tyler">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bear Hunter Ninja</title>
+    <!-- <link href="css/style.css" rel="stylesheet" type="text/css"> -->
+    
+  </head>
+
+  <body>
+    <h1>Bear Hunter Ninja Game</h1>
+
+    <div>
+        <p id="results"></p>
+        <script>
+            // Ask the player for their name
+            let name = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started: ");
+            alert(`Hi ${name}, let\'s play!`);
+
+            // Prompts for the user decision and sets the computer decision
+            let userChoice = prompt('Who are you: Bear, Ninja, or Hunter: ');
+            let computerChoice = "Bear";
+
+            // Decides who the winner is
+            let winner = "";
+
+            switch(userChoice) {
+                case "Bear": // Follows the logic for if the user chooses Bear (Beats Ninja, Loses to Hunter)
+                    if (computerChoice === "Hunter") {
+                        winner = "You lose...";
+                    }
+                    else if (computerChoice === "Ninja") {
+                        winner = "You win!!";
+                    }
+                    else {
+                        winner = "It's a tie!";
+                    }
+                    break;
+
+                case "Ninja": // Follows the logic for if the user chooses Ninja (Beats Hunter, Loses to Bear)
+                    if (computerChoice === "Bear") {
+                        winner = "You lose...";
+                    }
+                    else if (computerChoice === "Hunter") {
+                        winner = "You win!!";
+                    }
+                    else {
+                        winner = "It's a tie!";
+                    }
+                    break;
+
+                case "Hunter": // Follows the logic for if the user chooses Hunter (Beats Bear, Loses to Ninja)
+                    if (computerChoice === "Ninja") {
+                        winner = "You lose...";
+                    }
+                    else if (computerChoice === "Bear") {
+                        winner = "You win!!";
+                    }
+                    else {
+                        winner = "It's a tie!";
+                    }
+                    break;
+            }
+
+
+            // Replaces the results paragraph with the decisions of each player
+            document.getElementById("results").innerHTML = 
+            `${name}, You Picked ${userChoice}!<br>
+            The computer picked ${computerChoice}!<br>
+            ${winner}`;
+
+            // Prints the results to the console
+            console.log(`${name}, You Picked ${userChoice}!\nThe computer picked ${computerChoice}!\n${winner}`);
+        </script>
+    </div>
+
+  </body>
+</html>
